@@ -6,62 +6,757 @@
   <title>Cake Haven by BebeRono | Custom cakes in Kenya</title>
   <meta name="description" content="Beautiful custom cakes, cupcakes and celebration boxes by BebeRono. Share your occasion and order fresh, made-to-order sweetness on WhatsApp.">
   <meta name="theme-color" content="#542d2c">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧁</text></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#2e1a1b",
+            cocoa: "#542d2c",
+            berry: "#b94267",
+            berryDark: "#8f294b",
+            rose: "#f8dfe3",
+            cream: "#fffaf7",
+            sand: "#f5ece6",
+            gold: "#d39a54",
+            line: "#eadbd4"
+          },
+          fontFamily: {
+            sans: ["DM Sans", "sans-serif"],
+            display: ["Playfair Display", "serif"]
+          },
+          boxShadow: {
+            cake: "0 24px 60px rgba(84,45,44,.13)",
+            card: "0 14px 34px rgba(84,45,44,.07)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      z-index: 100;
+    }
+
+    .hero-heading,
+    .section-heading,
+    .story-heading,
+    .order-heading,
+    .cake-title,
+    .process-title,
+    .signature,
+    .brand-name {
+      font-family: "Playfair Display", serif;
+    }
+
+    .hero-image {
+      border-radius: 45% 45% 18px 18px;
+      transform: rotate(2deg);
+    }
+
+    .hero-note {
+      transform: rotate(-5deg);
+    }
+
+    .hero-stamp {
+      transform: rotate(12deg);
+    }
+
+    .collage-label {
+      transform: rotate(-5deg);
+    }
+
+    .cake-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cake-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .button {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-float {
+      transition: transform 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 800px) {
+      .desktop-navigation,
+      .desktop-order-button {
+        display: none;
+      }
+
+      .mobile-menu.is-open {
+        display: grid;
+      }
+    }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Cake Haven home"><span class="brand-mark">✦</span><span>Cake Haven <small>by BebeRono</small></span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#cakes">Cakes</a><a href="#story">Our story</a><a href="#process">How it works</a><a href="#order">Order</a>
+
+<body class="bg-cream text-ink antialiased">
+  <a
+    href="#main"
+    class="skip-link rounded-md bg-white px-4 py-3 font-bold text-cocoa shadow-lg focus:outline-none focus:ring-2 focus:ring-berry"
+  >
+    Skip to content
+  </a>
+
+  <header class="sticky top-0 z-20 border-b border-cocoa/10 bg-cream/95 backdrop-blur">
+    <div class="mx-auto flex min-h-[78px] w-[min(1160px,calc(100%-40px))] items-center gap-8 max-md:min-h-[68px] max-md:w-[min(100%-30px,600px)]">
+      <a href="#top" aria-label="Cake Haven home" class="flex items-center gap-2 whitespace-nowrap">
+        <span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-berry font-serif text-white">✦</span>
+        <span class="brand-name text-[1.22rem] font-extrabold leading-none">
+          Cake Haven
+          <small class="mt-1 block font-sans text-[.62rem] font-medium uppercase tracking-[.08em] text-berry">
+            by BebeRono
+          </small>
+        </span>
+      </a>
+
+      <nav class="desktop-navigation ml-auto flex gap-7 text-sm font-semibold" aria-label="Primary navigation">
+        <a href="#cakes" class="hover:text-berry">Cakes</a>
+        <a href="#story" class="hover:text-berry">Our story</a>
+        <a href="#process" class="hover:text-berry">How it works</a>
+        <a href="#order" class="hover:text-berry">Order</a>
       </nav>
-      <a class="button button-small" href="#order">Start an order <span>↗</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+
+      <a
+        href="#order"
+        class="desktop-order-button button rounded-full bg-berry px-[17px] py-[11px] text-sm font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark"
+      >
+        Start an order <span>↗</span>
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="ml-auto hidden rounded-full border border-line bg-transparent px-3 py-2 font-bold max-md:block"
+      >
+        Menu
+      </button>
     </div>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation"><a href="#cakes">Cakes</a><a href="#story">Our story</a><a href="#process">How it works</a><a href="#order">Order</a></nav>
+
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile navigation"
+      class="mx-auto hidden w-[min(100%-30px,600px)] gap-1 border-t border-line pb-4 pt-2"
+    >
+      <a href="#cakes" class="py-2 font-bold">Cakes</a>
+      <a href="#story" class="py-2 font-bold">Our story</a>
+      <a href="#process" class="py-2 font-bold">How it works</a>
+      <a href="#order" class="py-2 font-bold">Order</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Custom cakes for meaningful moments</p>
-          <h1>Make the moment <em>taste</em> as good as it feels.</h1>
-          <p class="hero-text">Thoughtfully designed celebration cakes, cupcakes and sweet boxes baked fresh by BebeRono. Tell us the occasion, and we’ll help you make it memorable.</p>
-          <div class="hero-actions"><a class="button" href="#order">Plan your cake <span>↗</span></a><a class="text-link" href="#cakes">Explore the menu <span>↓</span></a></div>
-          <div class="trust-line"><span class="stars">★★★★★</span><span>Made to order · Personal service · Freshly finished</span></div>
+    <section id="top" class="overflow-hidden bg-gradient-to-br from-cream to-[#f9e8e5] pt-16 max-md:pt-10">
+      <div class="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-[1fr_.94fr] items-center gap-[70px] pb-[74px] max-md:w-[min(100%-30px,600px)] max-md:grid-cols-1 max-md:gap-[42px] max-md:pb-[55px]">
+        <div>
+          <p class="mb-3.5 text-xs font-extrabold uppercase tracking-[.17em] text-berry">
+            Custom cakes for meaningful moments
+          </p>
+
+          <h1 class="hero-heading max-w-[720px] text-[clamp(3.3rem,6vw,5.8rem)] font-extrabold leading-[1.06] tracking-[-.035em] max-md:text-[3.3rem] max-[450px]:text-[2.9rem]">
+            Make the moment <em class="not-italic text-berry">taste</em> as good as it feels.
+          </h1>
+
+          <p class="mt-6 max-w-[560px] text-[1.08rem] leading-relaxed text-[#694e4e] max-md:text-base">
+            Thoughtfully designed celebration cakes, cupcakes and sweet boxes baked fresh by BebeRono.
+            Tell us the occasion, and we’ll help you make it memorable.
+          </p>
+
+          <div class="mt-7 flex items-center gap-7 max-[450px]:flex-wrap max-[450px]:gap-4">
+            <a
+              href="#order"
+              class="button inline-flex items-center justify-center gap-3 rounded-full bg-berry px-[22px] py-3.5 font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark"
+            >
+              Plan your cake <span>↗</span>
+            </a>
+
+            <a href="#cakes" class="font-bold text-cocoa hover:text-berry">
+              Explore the menu <span class="ml-1.5 text-berry">↓</span>
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-3 text-xs text-[#806d6a] max-[450px]:flex-col max-[450px]:items-start max-[450px]:gap-1">
+            <span class="tracking-[2px] text-gold">★★★★★</span>
+            <span>Made to order · Personal service · Freshly finished</span>
+          </div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-image-wrap"><img src="images/hero-strawberry-cake.jpg" alt="Chocolate drip celebration cake covered with fresh strawberries" fetchpriority="high"></div>
-          <div class="hero-note"><strong>Small cakes,</strong><br>big happiness.</div>
-          <div class="hero-stamp">BAKED<br><span>with care</span></div>
+
+        <div class="relative min-h-[510px] max-md:min-h-[420px] max-[450px]:min-h-[370px]">
+          <div class="hero-image mx-auto w-[88%] overflow-hidden shadow-cake max-md:w-[87%]">
+            <img
+              src="images/hero-strawberry-cake.jpg"
+              alt="Chocolate drip celebration cake covered with fresh strawberries"
+              fetchpriority="high"
+              class="aspect-[4/4.8] w-full object-cover"
+            >
+          </div>
+
+          <div class="hero-note absolute bottom-11 left-0 rounded-bl-md rounded-br-[34px] rounded-tl-md rounded-tr-[34px] bg-berry px-6 py-[18px] font-display text-[1.15rem] leading-tight text-white shadow-xl shadow-berryDark/25 max-md:bottom-4 max-md:left-1">
+            <strong class="text-[1.35rem]">Small cakes,</strong><br>
+            big happiness.
+          </div>
+
+          <div class="hero-stamp absolute right-[-15px] top-9 grid h-[110px] w-[110px] place-content-center rounded-full border border-berry text-center text-[.7rem] font-extrabold uppercase leading-normal tracking-[.12em] text-berry max-md:right-0 max-md:top-2">
+            BAKED<br>
+            <span class="font-display text-base italic normal-case tracking-normal">with care</span>
+          </div>
         </div>
       </div>
-      <div class="occasion-strip"><div class="container occasion-items"><span>Birthdays</span><i>✦</i><span>Weddings</span><i>✦</i><span>Baby showers</span><i>✦</i><span>Faith celebrations</span><i>✦</i><span>Sweet boxes</span></div></div>
-    </section>
 
-    <section class="section menu-section" id="cakes">
-      <div class="container">
-        <div class="section-heading split"><div><p class="kicker">The Cake Haven menu</p><h2>Choose a starting point.</h2></div><p>Every cake can be personalised with your colours, message and finish. Browse a few favourites, then tell us what you have in mind.</p></div>
-        <div class="filters" role="group" aria-label="Filter cakes"><button class="filter active" data-filter="all" aria-pressed="true">All favourites</button><button class="filter" data-filter="celebration" aria-pressed="false">Celebration cakes</button><button class="filter" data-filter="small" aria-pressed="false">Small treats</button></div>
-        <div class="cake-grid" id="cake-grid"></div>
+      <div class="bg-cocoa py-3.5 text-white">
+        <div class="mx-auto flex w-[min(1160px,calc(100%-40px))] items-center justify-between text-xs font-semibold uppercase tracking-[.14em] max-md:w-[min(100%-30px,600px)] max-md:justify-start max-md:gap-4 max-md:overflow-hidden max-md:whitespace-nowrap max-md:text-[.63rem]">
+          <span>Birthdays</span>
+          <i class="text-rose not-italic">✦</i>
+          <span>Weddings</span>
+          <i class="text-rose not-italic">✦</i>
+          <span>Baby showers</span>
+          <i class="text-rose not-italic">✦</i>
+          <span>Faith celebrations</span>
+          <i class="text-rose not-italic">✦</i>
+          <span>Sweet boxes</span>
+        </div>
       </div>
     </section>
 
-    <section class="story-section" id="story"><div class="container story-grid"><div class="story-collage"><img src="images/pink-celebration-cake.jpg" alt="Pink layered cake styled for a celebration" loading="lazy"><img src="images/cupcake-box.jpg" alt="Assorted cupcakes in a gift box" loading="lazy"><span class="collage-label">Made for your people</span></div><div class="story-copy"><p class="kicker">A little bit about Bebe</p><h2>There’s a story behind every sweet thing.</h2><p>I’m Bertilla Chebet, the baker behind BebeRono. Cake Haven started with a simple belief: the cake should feel as personal as the celebration itself.</p><p>From the first flavour conversation to the final flourish, I keep the process warm, clear and thoughtful. You bring the moment; I’ll help make it delicious.</p><div class="signature">BebeRono <span>♡</span></div><a class="text-link" href="#order">Let’s plan something lovely <span>↗</span></a></div></div></section>
+    <section id="cakes" class="py-[105px] max-md:py-[74px]">
+      <div class="mx-auto w-[min(1160px,calc(100%-40px))] max-md:w-[min(100%-30px,600px)]">
+        <div class="mb-10 flex items-end justify-between gap-10 max-md:block">
+          <div>
+            <p class="mb-3.5 text-xs font-extrabold uppercase tracking-[.17em] text-berry">
+              The Cake Haven menu
+            </p>
+            <h2 class="section-heading text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-[-.035em]">
+              Choose a starting point.
+            </h2>
+          </div>
 
-    <section class="section process-section" id="process"><div class="container"><div class="section-heading centered"><p class="kicker">A sweeter way to order</p><h2>Simple from first message to first bite.</h2></div><ol class="process-grid"><li><span class="step-number">01</span><h3>Share the moment</h3><p>Tell us the occasion, date, servings and the look you’re imagining.</p></li><li><span class="step-number">02</span><h3>Make it yours</h3><p>We confirm flavours, design details, price and collection or delivery timing on WhatsApp.</p></li><li><span class="step-number">03</span><h3>Celebrate beautifully</h3><p>Your cake is baked fresh and finished with the care your occasion deserves.</p></li></ol></div></section>
+          <p class="max-w-[380px] text-[#755e5a] max-md:mt-[18px]">
+            Every cake can be personalised with your colours, message and finish.
+            Browse a few favourites, then tell us what you have in mind.
+          </p>
+        </div>
 
-    <section class="order-section" id="order"><div class="container order-grid"><div class="order-copy"><p class="kicker light-kicker">Ready when you are</p><h2>Let’s make your next celebration sweeter.</h2><p>Complete the quick brief and WhatsApp will open with your details ready to send. No payment is taken here; we’ll confirm availability and pricing with you personally.</p><a class="direct-chat" href="https://wa.me/254714678768" target="_blank" rel="noopener"><span>✦</span><div><small>Prefer to chat directly?</small><strong>WhatsApp Bebe · 0714 678 768</strong></div><b>↗</b></a></div><form class="order-form" id="order-form" novalidate><div class="form-intro"><span>01 / Your cake brief</span><strong>Tell us what you’re celebrating.</strong></div><label>Your name<input id="name" required placeholder="e.g. Mercy"></label><div class="form-row"><label>Occasion<select id="occasion"><option>Birthday</option><option>Wedding</option><option>Baby shower</option><option>Religious celebration</option><option>Corporate or gifting</option><option>Just because</option></select></label><label>Needed on<input id="date" type="date" required></label></div><div class="form-row"><label>Flavour<select id="flavour"><option>Vanilla</option><option>Chocolate</option><option>Black forest</option><option>Strawberry</option><option>Not sure yet</option></select></label><label>Servings or size<input id="size" placeholder="e.g. 1 kg / 15 people"></label></div><label>Design notes<textarea id="notes" rows="3" placeholder="Colours, theme, name to write or anything else we should know"></textarea></label><p class="form-error" id="form-error" role="alert" hidden>Please add your name and the date you need the cake.</p><button class="button full" type="submit">Send my cake brief on WhatsApp <span>↗</span></button><small class="form-note">We’ll reply with availability, pricing and the next step.</small></form></div></section>
+        <div class="mb-9 flex flex-wrap gap-2" role="group" aria-label="Filter cakes">
+          <button
+            class="filter-button rounded-full border border-cocoa bg-cocoa px-4 py-2.5 text-sm font-semibold text-white"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All favourites
+          </button>
+          <button
+            class="filter-button rounded-full border border-line bg-transparent px-4 py-2.5 text-sm font-semibold hover:bg-cocoa hover:text-white"
+            data-filter="celebration"
+            aria-pressed="false"
+          >
+            Celebration cakes
+          </button>
+          <button
+            class="filter-button rounded-full border border-line bg-transparent px-4 py-2.5 text-sm font-semibold hover:bg-cocoa hover:text-white"
+            data-filter="small"
+            aria-pressed="false"
+          >
+            Small treats
+          </button>
+        </div>
+
+        <div id="cake-grid" class="grid grid-cols-3 gap-[26px] max-md:grid-cols-2 max-md:gap-[15px] max-[450px]:grid-cols-1"></div>
+      </div>
+    </section>
+
+    <section id="story" class="bg-sand py-[105px] max-md:py-[74px]">
+      <div class="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-2 items-center gap-[100px] max-md:w-[min(100%-30px,600px)] max-md:grid-cols-1 max-md:gap-[45px]">
+        <div class="relative px-[12%] pb-[8%] pr-[12%]">
+          <img
+            src="images/pink-celebration-cake.jpg"
+            alt="Pink layered cake styled for a celebration"
+            loading="lazy"
+            class="w-[74%] rounded-xl shadow-cake"
+          >
+
+          <img
+            src="images/cupcake-box.jpg"
+            alt="Assorted cupcakes in a gift box"
+            loading="lazy"
+            class="absolute bottom-0 right-[4%] w-[47%] rounded-xl border-[10px] border-sand shadow-cake"
+          >
+
+          <span class="collage-label absolute bottom-[5%] left-0 rounded-bl-sm rounded-br-[20px] rounded-tl-sm rounded-tr-[20px] bg-cocoa px-[18px] py-3 font-display text-[1.1rem] italic text-white">
+            Made for your people
+          </span>
+        </div>
+
+        <div>
+          <p class="mb-3.5 text-xs font-extrabold uppercase tracking-[.17em] text-berry">
+            A little bit about Bebe
+          </p>
+
+          <h2 class="story-heading text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-[-.035em]">
+            There’s a story behind every sweet thing.
+          </h2>
+
+          <p class="mt-6 max-w-[510px] text-[#705957]">
+            I’m Bertilla Chebet, the baker behind BebeRono. Cake Haven started with a simple belief:
+            the cake should feel as personal as the celebration itself.
+          </p>
+
+          <p class="mt-4 max-w-[510px] text-[#705957]">
+            From the first flavour conversation to the final flourish, I keep the process warm,
+            clear and thoughtful. You bring the moment; I’ll help make it delicious.
+          </p>
+
+          <div class="signature my-6 text-[2rem] italic text-cocoa">
+            BebeRono <span class="text-berry">♡</span>
+          </div>
+
+          <a href="#order" class="font-bold text-cocoa hover:text-berry">
+            Let’s plan something lovely <span class="ml-1.5 text-berry">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="bg-white py-[105px] max-md:py-[74px]">
+      <div class="mx-auto w-[min(1160px,calc(100%-40px))] max-md:w-[min(100%-30px,600px)]">
+        <div class="text-center">
+          <p class="mb-3.5 text-xs font-extrabold uppercase tracking-[.17em] text-berry">
+            A sweeter way to order
+          </p>
+          <h2 class="section-heading text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-[-.035em]">
+            Simple from first message to first bite.
+          </h2>
+        </div>
+
+        <ol class="mt-[50px] grid grid-cols-3 gap-px bg-line max-md:grid-cols-1">
+          <li class="min-h-[220px] bg-white p-8">
+            <span class="text-xs font-extrabold tracking-[.14em] text-berry">01</span>
+            <h3 class="process-title mt-6 text-[1.45rem] font-bold">Share the moment</h3>
+            <p class="mt-2 text-[.92rem] text-[#765e5a]">
+              Tell us the occasion, date, servings and the look you’re imagining.
+            </p>
+          </li>
+
+          <li class="min-h-[220px] bg-white p-8">
+            <span class="text-xs font-extrabold tracking-[.14em] text-berry">02</span>
+            <h3 class="process-title mt-6 text-[1.45rem] font-bold">Make it yours</h3>
+            <p class="mt-2 text-[.92rem] text-[#765e5a]">
+              We confirm flavours, design details, price and collection or delivery timing on WhatsApp.
+            </p>
+          </li>
+
+          <li class="min-h-[220px] bg-white p-8">
+            <span class="text-xs font-extrabold tracking-[.14em] text-berry">03</span>
+            <h3 class="process-title mt-6 text-[1.45rem] font-bold">Celebrate beautifully</h3>
+            <p class="mt-2 text-[.92rem] text-[#765e5a]">
+              Your cake is baked fresh and finished with the care your occasion deserves.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="order" class="bg-cocoa py-[105px] text-white max-md:py-[74px]">
+      <div class="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-[.83fr_1.17fr] items-start gap-20 max-md:w-[min(100%-30px,600px)] max-md:grid-cols-1 max-md:gap-[45px]">
+        <div>
+          <p class="mb-3.5 text-xs font-extrabold uppercase tracking-[.17em] text-rose">
+            Ready when you are
+          </p>
+
+          <h2 class="order-heading max-w-[520px] text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-[-.035em]">
+            Let’s make your next celebration sweeter.
+          </h2>
+
+          <p class="my-6 max-w-[460px] text-[#ead7d2]">
+            Complete the quick brief and WhatsApp will open with your details ready to send.
+            No payment is taken here; we’ll confirm availability and pricing with you personally.
+          </p>
+
+          <a
+            href="https://wa.me/254714678768"
+            target="_blank"
+            rel="noopener"
+            class="flex max-w-[440px] items-center gap-3.5 rounded-lg border border-white/20 px-[18px] py-[15px]"
+          >
+            <span class="text-[1.8rem] text-rose">✦</span>
+            <span>
+              <small class="block text-[#cbb0ab]">Prefer to chat directly?</small>
+              <strong class="block">WhatsApp Bebe · 0714 678 768</strong>
+            </span>
+            <b class="ml-auto text-rose">↗</b>
+          </a>
+        </div>
+
+        <form
+          id="order-form"
+          novalidate
+          class="rounded-[14px] bg-cream p-[30px] text-ink shadow-cake max-md:p-[22px]"
+        >
+          <div class="mb-5 flex items-end justify-between border-b border-line pb-5 max-md:block">
+            <span class="text-[.7rem] font-extrabold uppercase tracking-[.15em] text-berry">
+              01 / Your cake brief
+            </span>
+            <strong class="form-title font-display text-xl max-md:mt-2 max-md:block">
+              Tell us what you’re celebrating.
+            </strong>
+          </div>
+
+          <label class="mb-[15px] block text-xs font-bold">
+            Your name
+            <input
+              id="name"
+              required
+              placeholder="e.g. Mercy"
+              class="mt-2 block w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
+            >
+          </label>
+
+          <div class="grid grid-cols-2 gap-[15px] max-[450px]:grid-cols-1 max-[450px]:gap-0">
+            <label class="mb-[15px] block text-xs font-bold">
+              Occasion
+              <select
+                id="occasion"
+                class="mt-2 block w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
+              >
+                <option>Birthday</option>
+                <option>Wedding</option>
+                <option>Baby shower</option>
+                <option>Religious celebration</option>
+                <option>Corporate or gifting</option>
+                <option>Just because</option>
+              </select>
+            </label>
+
+            <label class="mb-[15px] block text-xs font-bold">
+              Needed on
+              <input
+                id="date"
+                type="date"
+                required
+                class="mt-2 block w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
+              >
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-[15px] max-[450px]:grid-cols-1 max-[450px]:gap-0">
+            <label class="mb-[15px] block text-xs font-bold">
+              Flavour
+              <select
+                id="flavour"
+                class="mt-2 block w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
+              >
+                <option>Vanilla</option>
+                <option>Chocolate</option>
+                <option>Black forest</option>
+                <option>Strawberry</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+
+            <label class="mb-[15px] block text-xs font-bold">
+              Servings or size
+              <input
+                id="size"
+                placeholder="e.g. 1 kg / 15 people"
+                class="mt-2 block w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
+              >
+            </label>
+          </div>
+
+          <label class="mb-[15px] block text-xs font-bold">
+            Design notes
+            <textarea
+              id="notes"
+              rows="3"
+              placeholder="Colours, theme, name to write or anything else we should know"
+              class="mt-2 block w-full resize-y rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
+            ></textarea>
+          </label>
+
+          <p id="form-error" class="mb-3 text-xs font-bold text-berry" role="alert" hidden>
+            Please add your name and the date you need the cake.
+          </p>
+
+          <button
+            type="submit"
+            class="button w-full rounded-full bg-berry px-[22px] py-3.5 font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark"
+          >
+            Send my cake brief on WhatsApp <span>↗</span>
+          </button>
+
+          <small class="mt-3 block text-center text-xs text-[#927c77]">
+            We’ll reply with availability, pricing and the next step.
+          </small>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="#top"><span class="brand-mark">✦</span><span>Cake Haven <small> BebeRono</small></span></a><p>Thoughtful cakes for the moments you’ll remember.</p></div><div><strong>Explore</strong><a href="#cakes">Our cakes</a><a href="#story">Our story</a><a href="#process">How it works</a></div><div><strong>Order</strong><a href="#order">Start an order</a><a href="https://wa.me/254714678768" target="_blank" rel="noopener">WhatsApp Bebe</a><span>Serving celebrations by arrangement</span></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Cake Haven by BebeRono</span><span>Freshly made. Personally finished.</span></div></footer>
-  <a class="whatsapp-float" href="https://wa.me/254714678768" target="_blank" rel="noopener" aria-label="Chat with Bebe on WhatsApp">⌁</a>
-  <script src="assets/js/main.js"></script>
+  <footer class="bg-[#321c1d] py-[60px] pb-[22px] text-[#ead7d2]">
+    <div class="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-[2fr_1fr_1fr] gap-[60px] pb-[50px] max-md:w-[min(100%-30px,600px)] max-md:grid-cols-2 max-md:gap-[35px] max-[450px]:grid-cols-1">
+      <div class="max-md:col-span-full max-[450px]:col-span-auto">
+        <a href="#top" class="flex items-center gap-2 text-white">
+          <span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-berry font-serif">✦</span>
+          <span class="brand-name text-[1.22rem] font-extrabold leading-none">
+            Cake Haven
+            <small class="mt-1 block font-sans text-[.62rem] font-medium uppercase tracking-[.08em] text-rose">
+              BebeRono
+            </small>
+          </span>
+        </a>
+        <p class="mt-4 max-w-[280px] text-sm text-[#cbb0ab]">
+          Thoughtful cakes for the moments you’ll remember.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2 text-sm">
+        <strong class="mb-2 text-[.7rem] uppercase tracking-[.12em] text-rose">Explore</strong>
+        <a href="#cakes" class="hover:text-white">Our cakes</a>
+        <a href="#story" class="hover:text-white">Our story</a>
+        <a href="#process" class="hover:text-white">How it works</a>
+      </div>
+
+      <div class="flex flex-col gap-2 text-sm">
+        <strong class="mb-2 text-[.7rem] uppercase tracking-[.12em] text-rose">Order</strong>
+        <a href="#order" class="hover:text-white">Start an order</a>
+        <a href="https://wa.me/254714678768" target="_blank" rel="noopener" class="hover:text-white">
+          WhatsApp Bebe
+        </a>
+        <span class="text-[#aa8883]">Serving celebrations by arrangement</span>
+      </div>
+    </div>
+
+    <div class="mx-auto flex w-[min(1160px,calc(100%-40px))] justify-between border-t border-white/10 pt-[18px] text-xs text-[#aa8883] max-md:block max-md:w-[min(100%-30px,600px)]">
+      <span>© <span id="year"></span> Cake Haven by BebeRono</span>
+      <span class="max-md:mt-2 max-md:block">Freshly made. Personally finished.</span>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/254714678768"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with Bebe on WhatsApp"
+    class="whatsapp-float fixed bottom-[22px] right-[22px] z-30 grid h-[52px] w-[52px] place-items-center rounded-full bg-[#25d366] text-3xl text-white shadow-lg"
+  >
+    ⌁
+  </a>
+
+  <script>
+    const PHONE = "254714678768";
+
+    const cakes = [
+      {
+        img: "hero-strawberry-cake",
+        name: "Strawberry Chocolate Drip",
+        tag: "celebration",
+        desc: "Rich chocolate, glossy ganache and fresh strawberries for a centrepiece cake."
+      },
+      {
+        img: "pink-celebration-cake",
+        name: "Pink Celebration Cake",
+        tag: "celebration",
+        desc: "Soft layers, elegant frosting and a finish that feels made for your person."
+      },
+      {
+        img: "cupcake-box",
+        name: "Celebration Cupcake Box",
+        tag: "small",
+        desc: "A thoughtful mix of cupcakes, perfect for gifting, sharing or treating yourself."
+      },
+      {
+        img: "berry-cream-cake",
+        name: "Berry Cream Cake",
+        tag: "celebration",
+        desc: "Light cream, berry notes and a pretty finish for intimate celebrations."
+      },
+      {
+        img: "chocolate-strawberry-cake",
+        name: "Chocolate Berry Cake",
+        tag: "celebration",
+        desc: "A generous chocolate cake finished with berries and a little drama."
+      },
+      {
+        img: "assorted-treats",
+        name: "Assorted Sweet Box",
+        tag: "small",
+        desc: "A colourful box of small treats for thank-yous, milestones and sweet surprises."
+      }
+    ];
+
+    const cakeGrid = document.querySelector("#cake-grid");
+    const filterButtons = document.querySelectorAll(".filter-button");
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[character]));
+    }
+
+    function renderCakes(filter = "all") {
+      const visibleCakes = cakes.filter(
+        cake => filter === "all" || cake.tag === filter
+      );
+
+      cakeGrid.innerHTML = visibleCakes.map(cake => `
+        <article class="cake-card overflow-hidden rounded-[14px] border border-[#efe3dd] bg-white shadow-card">
+          <img
+            src="images/${escapeHtml(cake.img)}.jpg"
+            alt="${escapeHtml(cake.name)}"
+            loading="lazy"
+            class="aspect-square w-full object-cover"
+          >
+
+          <div class="p-5 max-md:p-[15px]">
+            <h3 class="cake-title text-[1.35rem] font-bold max-md:text-[1.15rem]">
+              ${escapeHtml(cake.name)}
+            </h3>
+
+            <p class="my-2.5 mb-[15px] text-sm text-[#765e5a]">
+              ${escapeHtml(cake.desc)}
+            </p>
+
+            <button
+              type="button"
+              data-cake="${escapeHtml(cake.name)}"
+              class="font-bold text-berry"
+            >
+              Order this style <span>↗</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderCakes();
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => {
+          const isActive = item === button;
+
+          item.setAttribute("aria-pressed", String(isActive));
+          item.classList.toggle("bg-cocoa", isActive);
+          item.classList.toggle("border-cocoa", isActive);
+          item.classList.toggle("text-white", isActive);
+          item.classList.toggle("bg-transparent", !isActive);
+          item.classList.toggle("border-line", !isActive);
+        });
+
+        renderCakes(button.dataset.filter);
+      });
+    });
+
+    cakeGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-cake]");
+
+      if (!button) {
+        return;
+      }
+
+      document.querySelector("#notes").value =
+        `I’m interested in the ${button.dataset.cake}.`;
+
+      document.querySelector("#order").scrollIntoView({
+        behavior: "smooth"
+      });
+
+      document.querySelector("#name").focus({
+        preventScroll: true
+      });
+    });
+
+    const dateInput = document.querySelector("#date");
+    dateInput.min = new Date().toISOString().split("T")[0];
+
+    document.querySelector("#order-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const value = id => document.querySelector(`#${id}`).value.trim();
+      const formError = document.querySelector("#form-error");
+
+      if (!value("name") || !value("date")) {
+        formError.hidden = false;
+        return;
+      }
+
+      formError.hidden = true;
+
+      const message = [
+        "Hello Bebe! I’d like to order from Cake Haven by BebeRono.",
+        "",
+        `Name: ${value("name")}`,
+        `Occasion: ${value("occasion")}`,
+        `Needed on: ${value("date")}`,
+        `Flavour: ${value("flavour")}`,
+        `Servings/size: ${value("size") || "To discuss"}`,
+        `Design notes: ${value("notes") || "None"}`
+      ].join("\n");
+
+      window.open(
+        `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener"
+      );
+    });
+
+    const menuToggle = document.querySelector("#menu-toggle");
+    const mobileMenu = document.querySelector("#mobile-menu");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
