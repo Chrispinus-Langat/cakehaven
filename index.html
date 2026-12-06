@@ -3,13 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
   <title>Cake Haven by BebeRono | Custom Cakes in Kenya</title>
-  <meta name="description" content="Beautiful custom cakes, cupcakes and celebration boxes by BebeRono.">
+
+  <meta
+    name="description"
+    content="Beautiful custom cakes, cupcakes and celebration boxes by BebeRono."
+  >
+
   <meta name="theme-color" content="#542d2c">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -44,12 +54,12 @@
   <style>
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 82px;
+      scroll-padding-top: 84px;
     }
 
     body {
-      font-family: "DM Sans", sans-serif;
       overflow-x: hidden;
+      font-family: "DM Sans", sans-serif;
     }
 
     .skip-link {
@@ -92,7 +102,9 @@
     }
 
     .cake-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
     .cake-card:hover {
@@ -101,11 +113,40 @@
     }
 
     .button {
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
     }
 
     .button:hover {
       transform: translateY(-2px);
+    }
+
+    .mobile-menu {
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .mobile-menu.is-open {
+      visibility: visible;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-menu.is-closed {
+      visibility: hidden;
+      transform: translateY(-8px);
+      opacity: 0;
+    }
+
+    .menu-line {
+      transform-origin: center;
+      transition:
+        top 0.3s ease,
+        transform 0.3s ease,
+        opacity 0.3s ease;
     }
 
     .whatsapp-float {
@@ -116,14 +157,10 @@
       transform: scale(1.08);
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 1023px) {
       .desktop-navigation,
       .desktop-order-button {
         display: none;
-      }
-
-      .mobile-menu.is-open {
-        display: grid;
       }
     }
 
@@ -153,60 +190,129 @@
     Skip to content
   </a>
 
-  <header class="sticky top-0 z-50 border-b border-cocoa/10 bg-cream/95 backdrop-blur">
-    <div class="mx-auto flex min-h-[78px] w-full max-w-[1160px] items-center gap-5 px-5 sm:px-6 lg:px-8 md:min-h-[82px]">
-      <a href="#top" aria-label="Cake Haven home" class="flex min-w-0 items-center gap-2">
-        <span class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-berry font-serif text-white">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-cocoa/10 bg-cream/95 backdrop-blur-md">
+    <div class="relative mx-auto flex h-[72px] w-full max-w-[1160px] items-center justify-between px-4 sm:px-6 lg:h-[80px] lg:px-8">
+
+      <!-- Mobile hamburger -->
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+        class="group flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-white text-cocoa transition hover:border-berry hover:text-berry lg:hidden"
+      >
+        <span class="sr-only">Open menu</span>
+
+        <span class="relative block h-5 w-5" aria-hidden="true">
+          <span
+            id="menu-line-1"
+            class="menu-line absolute left-0 top-1 block h-[2px] w-5 rounded-full bg-current"
+          ></span>
+
+          <span
+            id="menu-line-2"
+            class="menu-line absolute left-0 top-[9px] block h-[2px] w-5 rounded-full bg-current"
+          ></span>
+
+          <span
+            id="menu-line-3"
+            class="menu-line absolute left-0 top-[17px] block h-[2px] w-5 rounded-full bg-current"
+          ></span>
+        </span>
+      </button>
+
+      <!-- Brand -->
+      <a
+        href="#top"
+        aria-label="Cake Haven home"
+        class="absolute left-1/2 flex -translate-x-1/2 items-center gap-2 lg:static lg:translate-x-0"
+      >
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-berry font-serif text-lg text-white shadow-sm">
           ✦
         </span>
 
-        <span class="brand-name whitespace-nowrap text-[1.12rem] font-extrabold leading-none sm:text-[1.22rem]">
+        <span class="brand-name whitespace-nowrap text-[1.05rem] font-extrabold leading-none text-cocoa sm:text-[1.2rem]">
           Cake Haven
-          <small class="mt-1 block font-sans text-[.58rem] font-medium uppercase tracking-[.08em] text-berry sm:text-[.62rem]">
+
+          <small class="mt-1 block text-center font-sans text-[.55rem] font-semibold uppercase tracking-[.14em] text-berry sm:text-[.62rem]">
             by BebeRono
           </small>
         </span>
       </a>
 
-      <nav class="desktop-navigation ml-auto flex items-center gap-6 text-sm font-semibold lg:gap-7" aria-label="Primary navigation">
+      <!-- Desktop navigation -->
+      <nav
+        class="desktop-navigation ml-auto hidden items-center gap-7 text-sm font-semibold text-cocoa lg:flex"
+        aria-label="Primary navigation"
+      >
         <a href="#cakes" class="transition-colors hover:text-berry">Cakes</a>
         <a href="#story" class="transition-colors hover:text-berry">Our story</a>
         <a href="#process" class="transition-colors hover:text-berry">How it works</a>
         <a href="#order" class="transition-colors hover:text-berry">Order</a>
       </nav>
 
+      <!-- Desktop call to action -->
       <a
         href="#order"
-        class="desktop-order-button button inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-berry px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark"
+        class="desktop-order-button button ml-7 hidden shrink-0 items-center justify-center gap-2 rounded-full bg-berry px-5 py-3 text-sm font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark lg:inline-flex"
       >
-        Start an order <span>↗</span>
+        Start an order
+        <span aria-hidden="true">↗</span>
       </a>
 
-      <button
-        id="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class="ml-auto shrink-0 rounded-full border border-line bg-transparent px-3 py-2 text-sm font-bold md:hidden"
-      >
-        Menu
-      </button>
+      <!-- Mobile spacer keeps logo centered -->
+      <span class="h-11 w-11 shrink-0 lg:hidden" aria-hidden="true"></span>
     </div>
 
-    <nav
+    <!-- Mobile navigation -->
+    <div
       id="mobile-menu"
-      aria-label="Mobile navigation"
-      class="mx-auto hidden w-full max-w-[1160px] border-t border-line px-5 pb-4 pt-2 sm:px-6 md:px-8"
+      class="mobile-menu is-closed absolute left-0 right-0 top-full border-t border-line bg-cream shadow-xl lg:hidden"
     >
-      <a href="#cakes" class="border-b border-line/70 py-3 font-bold">Cakes</a>
-      <a href="#story" class="border-b border-line/70 py-3 font-bold">Our story</a>
-      <a href="#process" class="border-b border-line/70 py-3 font-bold">How it works</a>
-      <a href="#order" class="py-3 font-bold">Order</a>
-    </nav>
+      <nav
+        class="mx-auto flex w-full max-w-[600px] flex-col px-5 py-3 sm:px-6"
+        aria-label="Mobile navigation"
+      >
+        <a
+          href="#cakes"
+          class="mobile-nav-link flex items-center justify-between border-b border-line/70 py-4 font-semibold text-cocoa transition hover:text-berry"
+        >
+          Cakes
+          <span class="text-berry" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="#story"
+          class="mobile-nav-link flex items-center justify-between border-b border-line/70 py-4 font-semibold text-cocoa transition hover:text-berry"
+        >
+          Our story
+          <span class="text-berry" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="#process"
+          class="mobile-nav-link flex items-center justify-between border-b border-line/70 py-4 font-semibold text-cocoa transition hover:text-berry"
+        >
+          How it works
+          <span class="text-berry" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="#order"
+          class="mobile-nav-link mt-3 flex items-center justify-center gap-2 rounded-full bg-berry px-5 py-3.5 text-center font-bold text-white shadow-lg shadow-berry/20 transition hover:bg-berryDark"
+        >
+          Start an order
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
 
+    <!-- Hero -->
     <section id="top" class="overflow-hidden bg-gradient-to-br from-cream to-[#f9e8e5] pt-12 sm:pt-16">
       <div class="mx-auto grid w-full max-w-[1160px] grid-cols-1 items-center gap-12 px-5 pb-14 sm:px-6 md:gap-16 md:px-8 lg:grid-cols-[1fr_.94fr] lg:gap-[70px] lg:pb-[74px]">
 
@@ -216,7 +322,9 @@
           </p>
 
           <h1 class="hero-heading max-w-[720px] text-[clamp(2.8rem,12vw,5.8rem)] font-extrabold leading-[.98] tracking-[-.045em] sm:text-[clamp(3.3rem,8vw,5.8rem)]">
-            Make the moment <em class="not-italic text-berry">taste</em> as good as it feels.
+            Make the moment
+            <em class="not-italic text-berry">taste</em>
+            as good as it feels.
           </h1>
 
           <p class="mt-6 max-w-[560px] text-base leading-relaxed text-[#694e4e] sm:text-[1.08rem]">
@@ -229,11 +337,13 @@
               href="#order"
               class="button inline-flex items-center justify-center gap-3 rounded-full bg-berry px-5 py-3.5 font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark"
             >
-              Plan your cake <span>↗</span>
+              Plan your cake
+              <span aria-hidden="true">↗</span>
             </a>
 
             <a href="#cakes" class="font-bold text-cocoa hover:text-berry">
-              Explore the menu <span class="ml-1.5 text-berry">↓</span>
+              Explore the menu
+              <span class="ml-1.5 text-berry" aria-hidden="true">↓</span>
             </a>
           </div>
 
@@ -254,13 +364,17 @@
           </div>
 
           <div class="hero-note absolute bottom-3 left-0 rounded-bl-md rounded-br-[34px] rounded-tl-md rounded-tr-[34px] bg-berry px-4 py-4 font-display text-base leading-tight text-white shadow-xl shadow-berryDark/25 sm:bottom-8 sm:px-6 sm:text-[1.15rem] lg:bottom-11">
-            <strong class="text-lg sm:text-[1.35rem]">Small cakes,</strong><br>
+            <strong class="text-lg sm:text-[1.35rem]">Small cakes,</strong>
+            <br>
             big happiness.
           </div>
 
           <div class="hero-stamp absolute right-0 top-1 grid h-[90px] w-[90px] place-content-center rounded-full border border-berry text-center text-[.58rem] font-extrabold uppercase leading-normal tracking-[.12em] text-berry sm:right-[-10px] sm:top-6 sm:h-[110px] sm:w-[110px] sm:text-[.7rem] lg:right-[-15px] lg:top-9">
-            BAKED<br>
-            <span class="font-display text-sm italic normal-case tracking-normal sm:text-base">with care</span>
+            BAKED
+            <br>
+            <span class="font-display text-sm italic normal-case tracking-normal sm:text-base">
+              with care
+            </span>
           </div>
         </div>
       </div>
@@ -280,8 +394,10 @@
       </div>
     </section>
 
+    <!-- Cakes -->
     <section id="cakes" class="py-20 sm:py-24 lg:py-[105px]">
       <div class="mx-auto w-full max-w-[1160px] px-5 sm:px-6 md:px-8">
+
         <div class="mb-9 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div>
             <p class="mb-3.5 text-[.68rem] font-extrabold uppercase tracking-[.15em] text-berry sm:text-xs sm:tracking-[.17em]">
@@ -329,6 +445,7 @@
       </div>
     </section>
 
+    <!-- Story -->
     <section id="story" class="bg-sand py-20 sm:py-24 lg:py-[105px]">
       <div class="mx-auto grid w-full max-w-[1160px] grid-cols-1 items-center gap-12 px-5 sm:px-6 md:px-8 lg:grid-cols-2 lg:gap-[100px]">
 
@@ -376,14 +493,17 @@
           </div>
 
           <a href="#order" class="font-bold text-cocoa hover:text-berry">
-            Let’s plan something lovely <span class="ml-1.5 text-berry">↗</span>
+            Let’s plan something lovely
+            <span class="ml-1.5 text-berry" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
     </section>
 
+    <!-- Process -->
     <section id="process" class="bg-white py-20 sm:py-24 lg:py-[105px]">
       <div class="mx-auto w-full max-w-[1160px] px-5 sm:px-6 md:px-8">
+
         <div class="text-center">
           <p class="mb-3.5 text-[.68rem] font-extrabold uppercase tracking-[.15em] text-berry sm:text-xs sm:tracking-[.17em]">
             A sweeter way to order
@@ -397,9 +517,11 @@
         <ol class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl bg-line sm:mt-[50px] lg:grid-cols-3">
           <li class="min-h-0 bg-white p-6 sm:min-h-[220px] sm:p-8">
             <span class="text-xs font-extrabold tracking-[.14em] text-berry">01</span>
+
             <h3 class="process-title mt-5 text-[1.35rem] font-bold sm:mt-6 sm:text-[1.45rem]">
               Share the moment
             </h3>
+
             <p class="mt-2 text-sm leading-relaxed text-[#765e5a]">
               Tell us the occasion, date, servings and the look you’re imagining.
             </p>
@@ -407,9 +529,11 @@
 
           <li class="min-h-0 bg-white p-6 sm:min-h-[220px] sm:p-8">
             <span class="text-xs font-extrabold tracking-[.14em] text-berry">02</span>
+
             <h3 class="process-title mt-5 text-[1.35rem] font-bold sm:mt-6 sm:text-[1.45rem]">
               Make it yours
             </h3>
+
             <p class="mt-2 text-sm leading-relaxed text-[#765e5a]">
               We confirm flavours, design details, price and collection or delivery timing on WhatsApp.
             </p>
@@ -417,9 +541,11 @@
 
           <li class="min-h-0 bg-white p-6 sm:min-h-[220px] sm:p-8">
             <span class="text-xs font-extrabold tracking-[.14em] text-berry">03</span>
+
             <h3 class="process-title mt-5 text-[1.35rem] font-bold sm:mt-6 sm:text-[1.45rem]">
               Celebrate beautifully
             </h3>
+
             <p class="mt-2 text-sm leading-relaxed text-[#765e5a]">
               Your cake is baked fresh and finished with the care your occasion deserves.
             </p>
@@ -428,6 +554,7 @@
       </div>
     </section>
 
+    <!-- Order -->
     <section id="order" class="bg-cocoa py-20 text-white sm:py-24 lg:py-[105px]">
       <div class="mx-auto grid w-full max-w-[1160px] grid-cols-1 items-start gap-12 px-5 sm:px-6 md:px-8 lg:grid-cols-[.83fr_1.17fr] lg:gap-20">
 
@@ -454,8 +581,13 @@
             <span class="text-2xl text-rose sm:text-[1.8rem]">✦</span>
 
             <span class="min-w-0">
-              <small class="block text-xs text-[#cbb0ab]">Prefer to chat directly?</small>
-              <strong class="block truncate text-sm sm:text-base">WhatsApp Bebe · 0714 678 768</strong>
+              <small class="block text-xs text-[#cbb0ab]">
+                Prefer to chat directly?
+              </small>
+
+              <strong class="block truncate text-sm sm:text-base">
+                WhatsApp Bebe · 0714 678 768
+              </strong>
             </span>
 
             <b class="ml-auto text-rose">↗</b>
@@ -479,6 +611,7 @@
 
           <label class="mb-[15px] block text-xs font-bold">
             Your name
+
             <input
               id="name"
               required
@@ -490,6 +623,7 @@
           <div class="grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-[15px]">
             <label class="mb-[15px] block text-xs font-bold">
               Occasion
+
               <select
                 id="occasion"
                 class="mt-2 block min-h-[46px] w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
@@ -505,6 +639,7 @@
 
             <label class="mb-[15px] block text-xs font-bold">
               Needed on
+
               <input
                 id="date"
                 type="date"
@@ -517,6 +652,7 @@
           <div class="grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-[15px]">
             <label class="mb-[15px] block text-xs font-bold">
               Flavour
+
               <select
                 id="flavour"
                 class="mt-2 block min-h-[46px] w-full rounded-md border border-line bg-white px-3 py-3 text-sm font-normal outline-none focus:border-berry focus:ring-2 focus:ring-berry/20"
@@ -531,6 +667,7 @@
 
             <label class="mb-[15px] block text-xs font-bold">
               Servings or size
+
               <input
                 id="size"
                 placeholder="e.g. 1 kg / 15 people"
@@ -541,6 +678,7 @@
 
           <label class="mb-[15px] block text-xs font-bold">
             Design notes
+
             <textarea
               id="notes"
               rows="4"
@@ -557,7 +695,8 @@
             type="submit"
             class="button inline-flex w-full items-center justify-center gap-2 rounded-full bg-berry px-[22px] py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-berry/20 hover:bg-berryDark sm:text-base"
           >
-            Send my cake brief on WhatsApp <span>↗</span>
+            Send my cake brief on WhatsApp
+            <span aria-hidden="true">↗</span>
           </button>
 
           <small class="mt-3 block text-center text-xs text-[#927c77]">
@@ -568,15 +707,19 @@
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="bg-[#321c1d] py-14 pb-6 text-[#ead7d2] sm:py-[60px] sm:pb-[22px]">
     <div class="mx-auto grid w-full max-w-[1160px] grid-cols-1 gap-9 px-5 pb-10 sm:grid-cols-2 sm:px-6 md:px-8 lg:grid-cols-[2fr_1fr_1fr] lg:gap-[60px] lg:pb-[50px]">
 
       <div class="sm:col-span-2 lg:col-span-1">
         <a href="#top" class="flex items-center gap-2 text-white">
-          <span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-berry font-serif">✦</span>
+          <span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-berry font-serif">
+            ✦
+          </span>
 
           <span class="brand-name text-[1.12rem] font-extrabold leading-none sm:text-[1.22rem]">
             Cake Haven
+
             <small class="mt-1 block font-sans text-[.58rem] font-medium uppercase tracking-[.08em] text-rose sm:text-[.62rem]">
               BebeRono
             </small>
@@ -589,28 +732,49 @@
       </div>
 
       <div class="flex flex-col gap-2 text-sm">
-        <strong class="mb-2 text-[.68rem] uppercase tracking-[.12em] text-rose">Explore</strong>
+        <strong class="mb-2 text-[.68rem] uppercase tracking-[.12em] text-rose">
+          Explore
+        </strong>
+
         <a href="#cakes" class="hover:text-white">Our cakes</a>
         <a href="#story" class="hover:text-white">Our story</a>
         <a href="#process" class="hover:text-white">How it works</a>
       </div>
 
       <div class="flex flex-col gap-2 text-sm">
-        <strong class="mb-2 text-[.68rem] uppercase tracking-[.12em] text-rose">Order</strong>
+        <strong class="mb-2 text-[.68rem] uppercase tracking-[.12em] text-rose">
+          Order
+        </strong>
+
         <a href="#order" class="hover:text-white">Start an order</a>
-        <a href="https://wa.me/254714678768" target="_blank" rel="noopener" class="hover:text-white">
+
+        <a
+          href="https://wa.me/254714678768"
+          target="_blank"
+          rel="noopener"
+          class="hover:text-white"
+        >
           WhatsApp Bebe
         </a>
-        <span class="text-[#aa8883]">Serving celebrations by arrangement</span>
+
+        <span class="text-[#aa8883]">
+          Serving celebrations by arrangement
+        </span>
       </div>
     </div>
 
     <div class="mx-auto flex w-full max-w-[1160px] flex-col gap-2 border-t border-white/10 px-5 pt-[18px] text-xs text-[#aa8883] sm:flex-row sm:justify-between sm:px-6 md:px-8">
-      <span>© <span id="year"></span> Cake Haven by BebeRono</span>
-      <span>Freshly made. Personally finished.</span>
+      <span>
+        © <span id="year"></span> Cake Haven by BebeRono
+      </span>
+
+      <span>
+        Freshly made. Personally finished.
+      </span>
     </div>
   </footer>
 
+  <!-- Floating WhatsApp button -->
   <a
     href="https://wa.me/254714678768"
     target="_blank"
@@ -663,9 +827,6 @@
       }
     ];
 
-    const cakeGrid = document.querySelector("#cake-grid");
-    const filterButtons = document.querySelectorAll(".filter-button");
-
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -675,6 +836,9 @@
         "'": "&#039;"
       }[character]));
     }
+
+    const cakeGrid = document.querySelector("#cake-grid");
+    const filterButtons = document.querySelectorAll(".filter-button");
 
     function renderCakes(filter = "all") {
       const visibleCakes = cakes.filter(
@@ -704,7 +868,8 @@
               data-cake="${escapeHtml(cake.name)}"
               class="font-bold text-berry"
             >
-              Order this style <span>↗</span>
+              Order this style
+              <span aria-hidden="true">↗</span>
             </button>
           </div>
         </article>
@@ -758,10 +923,10 @@
     document.querySelector("#order-form").addEventListener("submit", event => {
       event.preventDefault();
 
-      const value = id => document.querySelector(`#${id}`).value.trim();
+      const getValue = id => document.querySelector(`#${id}`).value.trim();
       const formError = document.querySelector("#form-error");
 
-      if (!value("name") || !value("date")) {
+      if (!getValue("name") || !getValue("date")) {
         formError.hidden = false;
         return;
       }
@@ -771,12 +936,12 @@
       const message = [
         "Hello Bebe! I’d like to order from Cake Haven by BebeRono.",
         "",
-        `Name: ${value("name")}`,
-        `Occasion: ${value("occasion")}`,
-        `Needed on: ${value("date")}`,
-        `Flavour: ${value("flavour")}`,
-        `Servings/size: ${value("size") || "To discuss"}`,
-        `Design notes: ${value("notes") || "None"}`
+        `Name: ${getValue("name")}`,
+        `Occasion: ${getValue("occasion")}`,
+        `Needed on: ${getValue("date")}`,
+        `Flavour: ${getValue("flavour")}`,
+        `Servings/size: ${getValue("size") || "To discuss"}`,
+        `Design notes: ${getValue("notes") || "None"}`
       ].join("\n");
 
       window.open(
@@ -786,22 +951,79 @@
       );
     });
 
+    // Mobile menu
     const menuToggle = document.querySelector("#menu-toggle");
     const mobileMenu = document.querySelector("#mobile-menu");
+    const menuLineOne = document.querySelector("#menu-line-1");
+    const menuLineTwo = document.querySelector("#menu-line-2");
+    const menuLineThree = document.querySelector("#menu-line-3");
+    const mobileLinks = document.querySelectorAll(".mobile-nav-link");
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("is-open");
+    function openMobileMenu() {
+      mobileMenu.classList.remove("is-closed");
+      mobileMenu.classList.add("is-open");
 
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "Close" : "Menu";
+      menuToggle.setAttribute("aria-expanded", "true");
+      menuToggle.setAttribute("aria-label", "Close navigation menu");
+
+      menuLineOne.classList.remove("top-1");
+      menuLineOne.classList.add("top-[9px]", "rotate-45");
+
+      menuLineTwo.classList.add("opacity-0");
+
+      menuLineThree.classList.remove("top-[17px]");
+      menuLineThree.classList.add("top-[9px]", "-rotate-45");
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.classList.add("is-closed");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+      menuLineOne.classList.remove("top-[9px]", "rotate-45");
+      menuLineOne.classList.add("top-1");
+
+      menuLineTwo.classList.remove("opacity-0");
+
+      menuLineThree.classList.remove("top-[9px]", "-rotate-45");
+      menuLineThree.classList.add("top-[17px]");
+    }
+
+    menuToggle.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
     });
 
-    mobileMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "Menu";
-      });
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest("header")) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        closeMobileMenu();
+      }
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
